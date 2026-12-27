@@ -3,7 +3,12 @@ build-*/
 build_*/
 wasm/build_wasm/
 WebUI/dist/
-WebUI/public/banks/
+WebUI/public/banks/*
+!WebUI/public/banks/jv880/
+WebUI/public/banks/jv880/*
+!WebUI/public/banks/jv880/*.syx
+!WebUI/public/banks/jv880/*.SYX
+!WebUI/public/banks/jv880/index.json
 dist/
 node_modules/
 .vscode/
