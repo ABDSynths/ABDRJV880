@@ -1,6 +1,7 @@
 {
   "$schema": "../ABDShared/Contracts/synth_manifest.schema.json",
   "schemaVersion": "1.0.0",
+  "version": "0.1.2",
   "productId": "abdrjv880",
   "archetype": "dedicated_synth",
   "brand": {
@@ -25,12 +26,22 @@
     "mode": "abdbank",
     "abdModelFolder": "ABDRJV880",
     "brandFolder": "Roland/JV-880",
-    "scopeModels": ["abdrjv880", "abd-rjv880", "roland-jv880", "roland_jv880", "abd-mcx0x"],
+    "scopeModels": [
+      "abdrjv880",
+      "abd-rjv880",
+      "roland-jv880",
+      "roland_jv880",
+      "abd-mcx0x"
+    ],
     "graduatesFromBaseRompler": true,
     "factoryBankId": "Roland_JV880.abdbank",
     "fixturePath": "Roland_JV880.abdbank"
   },
-  "fxRack": ["roland_jv_chorus", "roland_jv_reverb", "roland_dac_32k"],
+  "fxRack": [
+    "roland_jv_chorus",
+    "roland_jv_reverb",
+    "roland_dac_32k"
+  ],
   "hardwareBridge": {
     "contractId": "roland_jv880",
     "defaultMode": "mirror"
@@ -48,5 +59,11 @@
   "custom": {
     "cppHooks": null,
     "webEntry": null
+  },
+  "workspace": {
+    "requiredRepos": [
+      "ABDShared",
+      "ABDFactoryBanks"
+    ]
   }
 }
