@@ -1,4 +1,5 @@
 #include "Plugin/Jv880PluginAdapter.h"
+#include "Testing/BankCheckHelper.h"
 
 #include <cmath>
 #include <cstdio>
@@ -22,10 +23,28 @@ int main()
     check(std::string(plugin.getFactoryPresetName(0)) == "A.Piano 1", "preset 0 == A.Piano 1");
 
     plugin.prepare(48000.0, 256);
-    const std::string bankPath = ABDRJV880_TEST_BANK_PATH;
-    check(std::filesystem::exists(bankPath), "Roland_JV880.abdbank exists");
-    check(plugin.mountBankFromFile(bankPath) && plugin.isBankMounted(), "Mounts Roland_JV880.abdbank");
+    const std::string bankPath = abd::testing::resolveWorkspaceBankPath("ABDRJV880", "Roland_JV880.abdbank", ABDRJV880_TEST_BANK_PATH);
+    check(abd::testing::requireBankFile(bankPath, "abdrjv880", "ABDRJV880", "Roland_JV880.abdbank", false),
+          "Roland_JV880.abdbank exists");
+    check(!bankPath.empty() && plugin.mountBankFromFile(bankPath) && plugin.isBankMounted(), "Mounts Roland_JV880.abdbank");
     check(plugin.mountedWaveCount() >= 100u, "Mounted >= 100 JV-880 PCM waves");
+    const char* srBoards[] = {
+        "Roland_SR_JV80_01_Pop.abdbank", "Roland_SR_JV80_02_Orchestral.abdbank",
+        "Roland_SR_JV80_03_Piano.abdbank", "Roland_SR_JV80_04_Vintage_Synth.abdbank",
+        "Roland_SR_JV80_05_World.abdbank", "Roland_SR_JV80_06_Dance.abdbank",
+        "Roland_SR_JV80_07_Super_Sound_Set.abdbank", "Roland_SR_JV80_08_Keyboards_60s70s.abdbank",
+        "Roland_SR_JV80_09_Session.abdbank", "Roland_SR_JV80_10_Bass_Drum.abdbank",
+        "Roland_SR_JV80_11_Techno.abdbank", "Roland_SR_JV80_12_HipHop.abdbank",
+        "Roland_SR_JV80_13_Vocal.abdbank", "Roland_SR_JV80_14_Asia.abdbank",
+        "Roland_SR_JV80_15_Special_FX.abdbank", "Roland_SR_JV80_16_Orchestral_II.abdbank",
+        "Roland_SR_JV80_17_Country.abdbank", "Roland_SR_JV80_18_Latin.abdbank",
+        "Roland_SR_JV80_19_House.abdbank"
+    };
+    for (const char* board : srBoards)
+    {
+        const std::string bPath = abd::testing::resolveWorkspaceBankPath("ABDRJV880", board);
+        check(abd::testing::requireBankFile(bPath, "abdrjv880", "ABDRJV880", board, true), board);
+    }
     std::printf("[INFO] Mounted wave count: %zu\n", plugin.mountedWaveCount());
 
     std::vector<float> bufL(256, 0.0f), bufR(256, 0.0f);
