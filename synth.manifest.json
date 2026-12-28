@@ -61,6 +61,7 @@
     "webEntry": null
   },
   "workspace": {
+    "abdSharedVersion": "1.0.0",
     "requiredRepos": [
       "ABDShared",
       "ABDFactoryBanks"
