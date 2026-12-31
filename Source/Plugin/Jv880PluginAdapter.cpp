@@ -202,7 +202,7 @@ namespace abd::plugin
 const PluginDescriptor& getPluginDescriptor()
 {
     static const PluginDescriptor kDesc {
-        "com.abdsynths.abdrjv880", "ABDRJV880", "ABD Synths", "https://github.com/ajabadia/ABDRJV880", "0.1.0",
+        "com.abdsynths.abdrjv880", "ABDRJV880", "ABD Synths", "https://github.com/ABDSynths/ABDRJV880", "0.1.0",
         "Roland JV-880 / SR-JV80 Super JV Synthesizer Module", 0x4A563838u, 1024, 768, true, true, 0u
     };
     return kDesc;

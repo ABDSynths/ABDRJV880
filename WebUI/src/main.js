@@ -23,7 +23,7 @@ export function mountStandaloneJv880(rootEl, options = {}) {
     parameters: PARAMETERS_SPEC.parameters,
     i18n,
     maxVoices: 16,
-    aboutRepo: 'ajabadia/ABDRJV880',
+    aboutRepo: 'ABDSynths/ABDRJV880',
     aboutVersion: '0.1.0',
     aboutImageSrc: './assets/models/roland-jv880.webp',
     keyboardSpecs: {
